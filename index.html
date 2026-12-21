@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DiscoCards | Loyalty cards for iPhone</title>
+  <meta name="description" content="Free loyalty card wallet for iPhone. Save store cards, show barcodes at checkout and open cards from a Home Screen widget.">
+  <meta name="apple-itunes-app" content="app-id=6790412779">
+  <meta name="theme-color" content="#faf9ff">
+  <link rel="canonical" href="https://nikkovios.github.io/disco-cards-site/">
+  <link rel="alternate" hreflang="ru" href="https://nikkovios.github.io/disco-cards-site/ru/">
+  <link rel="alternate" hreflang="en-US" href="https://nikkovios.github.io/disco-cards-site/en/">
+  <link rel="alternate" hreflang="x-default" href="https://nikkovios.github.io/disco-cards-site/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DiscoCards | Loyalty cards for iPhone">
+  <meta property="og:description" content="Free loyalty card wallet for iPhone. Save store cards, show barcodes at checkout and open cards from a Home Screen widget.">
+  <meta property="og:url" content="https://nikkovios.github.io/disco-cards-site/">
+  <meta property="og:image" content="https://nikkovios.github.io/disco-cards-site/assets/share.jpg">
+  <meta property="og:image:alt" content="DiscoCards">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <script>
+    function savedLanguage() {
+      try {
+        const saved = localStorage.getItem('discocards.language');
+        if (saved === 'ru' || saved === 'en') return saved;
+      } catch {
+        // Storage may be disabled in the browser.
+      }
+    }
+
+    function languageFromSource() {
+      if (!document.referrer) return;
+      const source = new URL(document.referrer);
+      if (source.origin === location.origin) return;
+      const host = source.hostname.toLowerCase().replace(/\.$/, '');
+      // Google and Telegram domains can serve visitors in many languages.
+      if (/(^|\.)google\.(?:[a-z]+\.)?[a-z]+$/.test(host) ||
+          /(^|\.)(t\.me|telegram\.me|telegram\.org)$/.test(host)) return;
+      if (/\.(ru|xn--p1ai)$/.test(host) ||
+          /(^|\.)(vk\.com|yandex\.(com|by|kz|uz|com\.tr))$/.test(host)) return 'ru';
+      if (/\.(us|uk|com\.au)$/.test(host)) return 'en';
+    }
+
+    const browserLanguage = /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
+    const language = savedLanguage() || languageFromSource() || browserLanguage;
+    location.replace(language + '/' + location.search + location.hash);
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <main class="wrap guide-head">
+    <h1>DiscoCards</h1>
+    <nav class="chooser"><a href="ru/" lang="ru">Русский</a><a href="en/">English</a></nav>
+  </main>
+</body>
+</html>
