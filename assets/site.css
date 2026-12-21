@@ -512,3 +512,46 @@ aside .qr-open{padding-inline:16px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+/* Keep the notice in the document flow so the footer can scroll above it. */
+.footline{flex-wrap:wrap}
+.footline .metrics-info:hover{color:var(--purple)}
+#metrics-notice{
+  position:sticky;bottom:0;z-index:5;
+  margin:0 auto;width:min(732px,100%);padding:10px 12px max(14px,env(safe-area-inset-bottom));
+  pointer-events:none
+}
+.notice-body{
+  pointer-events:auto;display:flex;gap:14px;align-items:center;
+  padding:12px 14px 12px 20px;background:#fff;border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 6px 32px #27124f1a,0 1px 5px #27124f08;font-size:14px;line-height:1.45
+}
+.notice-body p{color:#464158}
+.notice-body .metrics-info{font-weight:550;color:#6037cd;white-space:nowrap}
+.notice-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.notice-actions button,#metrics-toggle{
+  min-height:44px;padding:8px 15px;border-radius:13px;font-weight:600;line-height:1.25
+}
+#metrics-off{color:var(--sub);font-weight:500}
+#metrics-off:hover{background:#f5f4fa;color:var(--ink)}
+.metrics-primary,#metrics-toggle{color:#fff;background:#6641d8}
+.metrics-primary:hover,#metrics-toggle:hover{background:#5430c2}
+#metrics-settings{width:min(440px,93vw);padding:30px;text-align:left}
+#metrics-settings h2{padding-right:34px;font-size:25px}
+#metrics-settings form button{font-size:25px;line-height:1}
+#metrics-settings p{font-size:15px;margin-top:14px}
+.metrics-links{display:grid;justify-items:start;gap:8px;margin:18px 0}
+#metrics-settings .metrics-links a{font-size:15px;text-align:left;color:#5a35bf;text-decoration:underline;text-underline-offset:3px}
+#metrics-status{display:block;font-size:16px;padding-top:16px;border-top:1px solid var(--line)}
+#metrics-toggle{position:static;width:100%;height:auto;margin-top:14px;font-size:16px}
+#metrics-warning{font-size:14px;text-align:center;padding:12px}
+@media(max-width:620px){
+  #metrics-notice{padding-inline:9px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+  .notice-body{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px 10px;border-radius:18px;font-size:13px}
+  .notice-actions{justify-content:flex-end;font-size:14px}
+  #metrics-settings{padding:24px 20px}
+  #metrics-settings h2{font-size:22px}
+}
+@media(max-height:460px){
+  #metrics-notice{position:static}
+}

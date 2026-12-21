@@ -21,8 +21,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="../../assets/icon.png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=metrics1">
   <script defer src="../../assets/site.js"></script>
+  <script defer src="../../assets/analytics.js"></script>
 </head>
 <body class="guide">
 <a href="#main" class="skip">Skip to content</a>
@@ -77,7 +78,7 @@
         <span>Import</span>
       </div></div>
     <div class="actions">
-      <a class="badge" href="https://apps.apple.com/us/app/id6790412779"><img src="../../assets/store-en.svg" alt="Download on the App Store"></a>
+      <a class="badge" data-install="badge" href="https://apps.apple.com/us/app/id6790412779"><img src="../../assets/store-en.svg" alt="Download on the App Store"></a>
       <button type="button" class="qr-open" aria-haspopup="dialog" aria-controls="qr" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v2M21 21h-2M15 21h.2"/></svg> QR code</button>
     </div>
    </aside>
@@ -98,17 +99,40 @@
   <div class="wrap">
     <div class="footline">
       <span>© 2026 DiscoCards</span>
+      <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Site analytics</button>
       <a href="https://nikkovios.github.io/disco-cards-docs/">Privacy policy</a>
-      <a href="https://apps.apple.com/us/app/id6790412779">App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <a data-install="footer" href="https://apps.apple.com/us/app/id6790412779">App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </div>
 </footer>
+<section id="metrics-notice" aria-label="Site analytics" hidden>
+  <div class="notice-body">
+    <p>We use Yandex Metrica cookies to count site visits and clicks to the App Store. <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings">Learn more</button></p>
+    <div class="notice-actions">
+      <button type="button" id="metrics-off">Turn off</button>
+      <button type="button" class="metrics-primary" id="metrics-ok">Got it</button>
+    </div>
+  </div>
+</section>
+<dialog id="metrics-settings" aria-labelledby="metrics-title">
+  <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+  <h2 id="metrics-title">Site analytics</h2>
+  <p>Yandex Metrica uses cookies and collects browser and device information. We see which pages people visit, how often they click through to the App Store and how often they open the QR code.</p>
+  <p>Session replay is off. Your choice applies to this browser.</p>
+  <div class="metrics-links">
+    <a href="https://yandex.com/legal/confidential/en/" target="_blank" rel="noopener noreferrer">Yandex privacy policy</a>
+    <a href="https://yandex.com/support/metrica/en/general/opt-out" target="_blank" rel="noopener noreferrer">Yandex Metrica opt-out add-on</a>
+  </div>
+  <strong id="metrics-status" aria-live="polite" data-on="Analytics is on" data-off="Analytics is off"></strong>
+  <button type="button" id="metrics-toggle" data-on="Turn on" data-off="Turn off"></button>
+</dialog>
+<p id="metrics-warning" role="status" hidden>Your browser couldn’t save this choice. It applies to this page only.</p>
 <dialog id="qr" aria-labelledby="qr-title">
   <form method="dialog"><button autofocus aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
   <h2 id="qr-title">Get DiscoCards</h2>
   <p>Point your iPhone camera at the QR code to open the App Store.</p>
   <img width="232" height="232" src="../../assets/qr-en.svg" alt="QR code for DiscoCards on the App Store">
-  <a href="https://apps.apple.com/us/app/id6790412779">Open App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <a data-install="qr" href="https://apps.apple.com/us/app/id6790412779">Open App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </dialog>
 </body>
 </html>
