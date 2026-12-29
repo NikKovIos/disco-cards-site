@@ -49,8 +49,9 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="../assets/site.css?v=metrics1">
+  <link rel="stylesheet" href="../assets/site.css?v=feedback1">
   <script defer src="../assets/site.js"></script>
+  <script defer src="../assets/feedback.js"></script>
   <script defer src="../assets/analytics.js"></script>
 </head>
 <body class="home">
@@ -169,12 +170,8 @@
     </div>
   </section>
   <section class="wrap faq" id="faq">
-    <div class="help" id="support">
-      <h2>Help</h2>
-      <a href="mailto:discocards@inbox.ru"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>discocards@inbox.ru</a>
-      <p>Please leave out card numbers and backup files.</p>
-    </div>
     <div>
+      <h2>Help</h2>
     <details><summary>How do I add a loyalty card?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Tap the plus sign in the top right of My cards. Choose a store and scan the barcode or enter the card number by hand. If the store isn’t listed, create a custom card.</p></details>
     <details><summary>How do I add a Home Screen widget?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Touch and hold an empty spot on your Home Screen. Open the widget gallery, find DiscoCards, choose a size, and add the widget. To pick your cards, touch and hold the widget and tap Edit Widget.</p></details>
     <details><summary>How can I open the barcode directly from a widget?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Go to Settings in DiscoCards, tap Widgets, and turn on Barcode on widget tap. Turn it off if you’d prefer to see the card first.</p></details>
@@ -182,12 +179,32 @@
     <details><summary>Do I need an account?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>No. Your cards stay on your device. You can back them up to your personal iCloud account or export them to a file.</p></details>
     <details><summary>How much does DiscoCards cost?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>DiscoCards is free for iPhone and iPad running iOS 17 or iPadOS 17 or later.</p></details>
     </div>
+    <div class="help" id="support">
+      <h3 id="contact-title">Contact the developer</h3>
+      <p id="card-warning">Please leave out card numbers and backup files.</p>
+      <form class="ym-disable-keys ym-hide-content" id="feedback" aria-labelledby="contact-title" method="post" hidden>
+        <label>Your email<input id="reply" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+        <label><span class="message-title">Message<small id="feedback-count" aria-hidden="true">0 / 3000</small></span>
+          <textarea id="message" rows="4" maxlength="3000" aria-describedby="card-warning feedback-count" required></textarea>
+        </label>
+        <input id="website" type="text" name="website" aria-hidden="true" inert tabindex="-1" autocomplete="off">
+        <small id="feedback-privacy">The developer will receive your message and email address via Telegram.</small>
+        <button type="submit" aria-describedby="feedback-privacy">Send</button>
+        <small id="feedback-hint" role="status"></small>
+        <div id="feedback-fallback" hidden>
+          <button type="button" id="copy-message">Copy message</button>
+          <small id="copy-status" role="status"></small>
+        </div>
+      </form>
+      <a href="mailto:discocards@inbox.ru"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>discocards@inbox.ru</a>
+    </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <div class="footline">
       <span>© 2026 DiscoCards</span>
+      <a href="#support">Contact</a>
       <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Site analytics</button>
       <a href="https://nikkovios.github.io/disco-cards-docs/">Privacy policy</a>
       <a data-install="footer" href="https://apps.apple.com/us/app/id6790412779?pt=119198859&amp;ct=disco_website&amp;mt=8">App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>

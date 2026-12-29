@@ -21,8 +21,9 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" href="../../assets/icon.png">
   <link rel="apple-touch-icon" href="../../assets/icon.png">
-  <link rel="stylesheet" href="../../assets/site.css?v=metrics1">
+  <link rel="stylesheet" href="../../assets/site.css?v=feedback1">
   <script defer src="../../assets/site.js"></script>
+  <script defer src="../../assets/feedback.js"></script>
   <script defer src="../../assets/analytics.js"></script>
 </head>
 <body class="guide">
@@ -84,14 +85,29 @@
    </aside>
   </div>
   <section class="wrap faq" id="faq">
-    <div class="help" id="support">
-      <h2>Помощь с переносом</h2>
-      <a href="mailto:discocards@inbox.ru"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>discocards@inbox.ru</a>
-      <p>Не отправляйте номера карт и резервные копии.</p>
-    </div>
     <div>
+      <h2>Помощь с переносом</h2>
     <details><summary>Почему файл не удаётся выбрать?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Для копии из CardHolder откройте пункт «CardHolder». Для ZIP-архива выберите «Из резервной копии DiscoCards». Если рядом с файлом виден значок облака, сначала загрузите файл на устройство.</p></details>
     <details><summary>Что делать, если импорт не удался?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></summary><p>Попробуйте создать новую копию в исходном приложении. Не меняйте расширение файла. Если ошибка повторится, <a href="#support">напишите в поддержку</a>. Укажите версию iOS и текст ошибки.</p></details>
+    </div>
+    <div class="help" id="support">
+      <h3 id="contact-title">Написать разработчику</h3>
+      <p id="card-warning">Не отправляйте номера карт и резервные копии.</p>
+      <form class="ym-disable-keys ym-hide-content" id="feedback" aria-labelledby="contact-title" method="post" hidden>
+        <label>Почта для ответа<input id="reply" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required></label>
+        <label><span class="message-title">Сообщение<small id="feedback-count" aria-hidden="true">0 / 3000</small></span>
+          <textarea id="message" rows="4" maxlength="3000" aria-describedby="card-warning feedback-count" required></textarea>
+        </label>
+        <input id="website" type="text" name="website" aria-hidden="true" inert tabindex="-1" autocomplete="off">
+        <small id="feedback-privacy">Разработчик получит ваше сообщение и адрес электронной почты в Telegram.</small>
+        <button type="submit" aria-describedby="feedback-privacy">Отправить</button>
+        <small id="feedback-hint" role="status"></small>
+        <div id="feedback-fallback" hidden>
+          <button type="button" id="copy-message">Скопировать сообщение</button>
+          <small id="copy-status" role="status"></small>
+        </div>
+      </form>
+      <a href="mailto:discocards@inbox.ru"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>discocards@inbox.ru</a>
     </div>
   </section>
 </main>
@@ -99,6 +115,7 @@
   <div class="wrap">
     <div class="footline">
       <span>© 2026 DiscoCards</span>
+      <a href="#support">Обратная связь</a>
       <button type="button" class="metrics-info" aria-haspopup="dialog" aria-controls="metrics-settings" hidden>Аналитика сайта</button>
       <a href="https://nikkovios.github.io/disco-cards-docs/">Политика конфиденциальности</a>
       <a data-install="footer" href="https://apps.apple.com/ru/app/id6790412779?pt=119198859&amp;ct=disco_website&amp;mt=8">App Store <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
