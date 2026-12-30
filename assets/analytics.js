@@ -88,7 +88,6 @@
     button.addEventListener('click', () => settings.showModal());
   });
   document.getElementById('metrics-ok').addEventListener('click', () => choose('on'));
-  document.getElementById('metrics-off').addEventListener('click', () => choose('off'));
   toggle.addEventListener('click', () => choose(enabled ? 'off' : 'on'));
   window.addEventListener('storage', event => {
     if (event.key === preference || event.key === null) applyChoice();
